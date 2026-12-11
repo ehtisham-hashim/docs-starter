@@ -32,7 +32,7 @@ export const SECTION_COLOR_SCHEMES: Record<string, SectionColorScheme> = {
 
 1. `app/routes/docs.tsx` reads `slugs[0]` (the active course folder) and passes `getSectionThemeStyle(section)` onto the layout wrapper (`data-section-themed`).
 2. `app/routes/home.tsx` applies `getSectionThemeStyle(section.section)` to each landing page card.
-3. `app/app.css` binds `--color-fd-primary` to `--fd-section-light` (light mode) and `--fd-section-dark` (dark mode), so the active sidebar item, block-style TOC indicator, `WeekOverview` cards, and links automatically match the course.
+3. `app/app.css` binds `--color-fd-primary` to `--fd-section-light` (light mode) and `--fd-section-dark` (dark mode), so the subject switcher icons, active sidebar item, block-style TOC indicator, `WeekOverview` cards, and links automatically match the course.
 
 <Callout type="info" title="Adding a New Subject Color">
   Add a new entry to `SECTION_COLOR_SCHEMES` whose key matches the folder name in `content/docs/<folder>`. You do **not** need to edit `app/app.css`.

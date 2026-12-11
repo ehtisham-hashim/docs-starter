@@ -1,12 +1,49 @@
 ---
 title: MDX Components
-description: Pre-registered Fumadocs UI and starter components ready to use in every MDX file.
+description: Math (KaTeX), themeable Mermaid diagrams, interactive Mafs & React Flow widgets, and Fumadocs UI blocks.
 icon: Layers
 ---
 
-All components below are already registered in `app/components/mdx.tsx`—no extra imports needed in your `.mdx` pages.
+All components below are pre-registered in `app/components/mdx.tsx`—no extra imports are required inside `.mdx` pages.
 
-## Callouts
+## LaTeX Math (`remark-math` + `rehype-katex`)
+
+Inline expressions use single dollar signs like $\det(A) = ad - bc$ or $\delta : Q \times \Sigma \to Q$. Display equations use `$$ ... $$` and compile at build time with zero math-parsing JS shipped to the client:
+
+$$
+A\vec{x} = \lambda \vec{x}, \qquad \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} x + y \\ y \end{bmatrix}
+$$
+
+## Diagrams (`beautiful-mermaid`)
+
+Write either standard fenced ```` ```mermaid ```` code blocks (converted by `app/lib/remark-mermaid.ts`) or `<Mermaid chart={...} />`. Diagrams render synchronously on SSR and follow light/dark + per-course accent variables:
+
+```mermaid
+flowchart LR
+  MDX["MDX Source"] --> Remark["remarkMermaid"]
+  Remark --> SVG["beautiful-mermaid SVG"]
+  SVG --> Theme["Course CSS Tokens"]
+```
+
+## Interactive Math (`mafs`)
+
+Use `<MatrixTransformDemo />` (built with `mafs` in `app/components/interactive/matrix-transform-demo-inner.tsx`) to let students drag vectors and inspect linear transformations directly inside course notes:
+
+<MatrixTransformDemo />
+
+## Interactive Graphs (`@xyflow/react`)
+
+Use `<DFASimulator />` (built with `@xyflow/react` in `app/components/interactive/dfa-simulator-inner.tsx`) to step through finite state machines, parse graphs, or flow networks:
+
+<DFASimulator />
+
+<Callout type="idea" title="Building Your Own Interactive Widgets">
+  Browser-only libraries like `mafs` and `@xyflow/react` use DOM observers (`ResizeObserver`). Wrap custom demos with `<ClientOnly>` + `React.lazy()` and `<InteractiveFrame />` from `app/components/interactive/client-frame.tsx` so they code-split cleanly and never fail SSR pre-rendering.
+</Callout>
+
+## Standard UI Blocks
+
+### Callouts
 
 <Callout type="info" title="Info Callout">
   Use callouts to highlight key definitions, formulas, or prerequisites.
@@ -16,7 +53,7 @@ All components below are already registered in `app/components/mdx.tsx`—no ext
   Available types: `info`, `warn`, `error`, `success`, `warning`, and `idea`.
 </Callout>
 
-## Tabs
+### Tabs
 
 <Tabs items={['pnpm', 'npm', 'bun']}>
   <Tab value="pnpm">
@@ -36,7 +73,7 @@ All components below are already registered in `app/components/mdx.tsx`—no ext
   </Tab>
 </Tabs>
 
-## Accordions
+### Accordions
 
 <Accordions>
   <Accordion title="How do I add Lucide icons to sidebar items?">
@@ -47,7 +84,7 @@ All components below are already registered in `app/components/mdx.tsx`—no ext
   </Accordion>
 </Accordions>
 
-## Type Table
+### Type Table
 
 <TypeTable
   type={{
@@ -74,7 +111,7 @@ All components below are already registered in `app/components/mdx.tsx`—no ext
   }}
 />
 
-## WeekOverview Preview
+### WeekOverview Preview
 
 <WeekOverview
   title="Module Grid Preview"
@@ -82,12 +119,12 @@ All components below are already registered in `app/components/mdx.tsx`—no ext
   modules={[
     {
       title: 'Theory of Automata',
-      description: 'Course 1 example with coral accent and multi-week sidebar.',
+      description: 'Course 1 example with coral accent, Mermaid diagrams, and DFA simulator.',
       link: '/docs/theory-of-automata/w1',
     },
     {
       title: 'Linear Algebra',
-      description: 'Course 2 example with purple accent and matrix modules.',
+      description: 'Course 2 example with violet accent, KaTeX math, and Mafs transform explorer.',
       link: '/docs/linear-algebra/w1',
     },
     {

@@ -46,13 +46,28 @@ This template pairs Fumadocs' **Spacious Layout** (sidebar subject dropdown, int
     };
     ```
   </Step>
+
+  <Step>
+    ### Author LaTeX, Mermaid Diagrams & Interactive Demos
+
+    Write `$...$` / `$$...$$` math (KaTeX), fenced ```` ```mermaid ```` blocks (`beautiful-mermaid`), `<MatrixTransformDemo />` (`mafs`), and `<DFASimulator />` (`@xyflow/react`) directly in any `.mdx` file—see [MDX Components](/docs/starter-guide/components) for live examples and custom widget helpers.
+  </Step>
 </Steps>
 
 ## Folder Structure
 
 <Files>
   <Folder name="app" defaultOpen>
-    <Folder name="components">
+    <Folder name="components" defaultOpen>
+      <Folder name="interactive">
+        <File name="client-frame.tsx" />
+        <File name="dfa-simulator-inner.tsx" />
+        <File name="index.tsx" />
+        <File name="matrix-transform-demo-inner.tsx" />
+      </Folder>
+      <Folder name="mdx">
+        <File name="mermaid.tsx" />
+      </Folder>
       <File name="docs-background.tsx" />
       <File name="mdx.tsx" />
       <File name="search.tsx" />
@@ -60,6 +75,7 @@ This template pairs Fumadocs' **Spacious Layout** (sidebar subject dropdown, int
     </Folder>
     <Folder name="lib" defaultOpen>
       <File name="layout.shared.tsx" />
+      <File name="remark-mermaid.ts" />
       <File name="shared.ts" />
       <File name="source.ts" />
       <File name="themes.ts" />

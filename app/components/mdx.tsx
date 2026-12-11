@@ -10,6 +10,9 @@ import { useTreeContext } from "fumadocs-ui/contexts/tree";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import { useLocation } from "react-router";
+import { DFASimulator, MatrixTransformDemo } from "./interactive";
+import { InteractiveFrame } from "./interactive/client-frame";
+import { Mermaid } from "./mdx/mermaid";
 import { WeekOverview } from "./week-overview";
 
 export function DocsCategory({ url }: { url?: string }) {
@@ -39,10 +42,14 @@ export function getMDXComponents(components?: MDXComponents) {
     Accordion,
     Accordions,
     Callout,
+    DFASimulator,
     DocsCategory,
     File,
     Files,
     Folder,
+    InteractiveFrame,
+    MatrixTransformDemo,
+    Mermaid,
     Step,
     Steps,
     Tab,

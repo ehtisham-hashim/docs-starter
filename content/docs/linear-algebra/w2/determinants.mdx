@@ -1,12 +1,18 @@
 ---
 title: Determinants
-description: Definition, properties, and invertibility criterion det(A) != 0.
+description: Definition, geometric area interpretation, and invertibility criterion det(A) ≠ 0.
 ---
 
-The **determinant** is a scalar value associated with every square matrix `A`.
+The **determinant** is a scalar associated with every square matrix $A \in \mathbb{R}^{n \times n}$. For a $2 \times 2$ matrix:
+
+$$
+\det \begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc
+$$
+
+Geometrically, $|\det(A)|$ equals the signed area scaling factor applied to the unit square by $A$.
 
 <Callout type="warn" title="Invertibility Rule">
-  A square matrix `A` is invertible if and only if `det(A) ≠ 0`.
+  A square matrix $A$ is invertible ($A^{-1}$ exists) if and only if $\det(A) \neq 0$. When $\det(A) = 0$, space collapses onto a lower-dimensional line or point.
 </Callout>
 
 ```ts title="det2x2.ts"

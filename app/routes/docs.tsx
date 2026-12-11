@@ -14,6 +14,7 @@ import { useMDXComponents } from "@/components/mdx";
 import { baseOptions, linkItems } from "@/lib/layout.shared";
 import {
   defaultDocsRoute,
+  docsRoute,
   getPageImageUrl,
   getSectionThemeStyle,
   gitConfig,
@@ -97,6 +98,36 @@ export default function Page({ loaderData }: Route.ComponentProps) {
       <DocsLayout
         {...baseOptions()}
         links={linkItems.filter((item) => item.type === "icon")}
+        tabs={{
+          transform(option) {
+            const prefix = `${docsRoute}/`;
+            const sectionSlug = option.url.startsWith(prefix)
+              ? option.url.slice(prefix.length).split("/")[0]
+              : undefined;
+            const style = getSectionThemeStyle(sectionSlug);
+            if (!style) return option;
+
+            return {
+              ...option,
+              icon: option.icon ? (
+                <span
+                  data-section-themed=""
+                  style={style}
+                  className="inline-flex size-4 items-center justify-center text-fd-primary"
+                >
+                  {option.icon}
+                </span>
+              ) : (
+                option.icon
+              ),
+              props: {
+                ...option.props,
+                "data-section-themed": "",
+                style: { ...style, ...option.props?.style },
+              },
+            };
+          },
+        }}
         tree={pageTree}
       >
         <Content {...page} />

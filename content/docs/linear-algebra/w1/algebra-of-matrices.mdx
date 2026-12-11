@@ -1,18 +1,40 @@
 ---
 title: Algebra of Matrices
-description: Learn how to perform operations on matrices including addition, subtraction, and multiplication.
+description: Learn matrix operations, LaTeX notation, and interactive 2×2 linear transformations.
 ---
 
 ## Matrix Operations
 
 <Tabs items={['Addition', 'Scalar Multiplication', 'Matrix Product']}>
   <Tab value="Addition">
-    Two matrices `A` and `B` can be added only if they have the **same order** `m × n`. Addition is performed element-wise: `(A + B)ᵢⱼ = aᵢⱼ + bᵢⱼ`.
+    Two matrices $A$ and $B$ can be added only if they share the **same order** $m \times n$:
+
+    $$
+    (A + B)_{ij} = a_{ij} + b_{ij}
+    $$
   </Tab>
   <Tab value="Scalar Multiplication">
-    Multiplying a matrix `A` by a scalar `k` multiplies every entry by `k`: `(kA)ᵢⱼ = k · aᵢⱼ`.
+    Multiplying a matrix $A$ by a scalar $k \in \mathbb{R}$ scales every entry by $k$:
+
+    $$
+    (kA)_{ij} = k \cdot a_{ij}
+    $$
   </Tab>
   <Tab value="Matrix Product">
-    The product `AB` is defined when columns of `A` equal rows of `B`. Note that matrix multiplication is **not commutative** (`AB ≠ BA` in general).
+    The product $AB$ is defined when columns of $A$ equal rows of $B$. In general, $AB \neq BA$:
+
+    $$
+    (AB)_{ij} = \sum_{r=1}^{p} a_{ir} b_{rj}
+    $$
   </Tab>
 </Tabs>
+
+## Geometric Action of a $2 \times 2$ Matrix
+
+Applying $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ to a column vector $\vec{v} = \begin{bmatrix} x \\ y \end{bmatrix}$ maps $\hat{i} = (1, 0)$ to column 1 and $\hat{j} = (0, 1)$ to column 2:
+
+$$
+A\vec{v} = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} ax + by \\ cx + dy \end{bmatrix}
+$$
+
+<MatrixTransformDemo />

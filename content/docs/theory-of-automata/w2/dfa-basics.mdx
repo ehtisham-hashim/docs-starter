@@ -1,6 +1,6 @@
 ---
 title: DFA Construction Basics
-description: Step-by-step patterns for building DFAs from language specifications.
+description: Step-by-step patterns and an interactive simulator for building DFAs from language specifications.
 ---
 
 When designing a DFA, track **what the machine needs to remember** about the prefix read so far.
@@ -8,14 +8,20 @@ When designing a DFA, track **what the machine needs to remember** about the pre
 <Steps>
   <Step>
     ### Identify Distinct States
-    Each state represents an equivalence class of prefixes (e.g., "even number of 1s" vs. "odd number of 1s").
+    Each state represents an equivalence class of prefixes (for example, ending with `0` vs. ending with `01`).
   </Step>
   <Step>
     ### Complete Every Transition
-    Ensure every state has exactly one outgoing transition for every symbol in the alphabet.
+    Ensure every state $q \in Q$ has exactly one outgoing transition $\delta(q, a)$ for each symbol $a \in \Sigma$.
   </Step>
   <Step>
     ### Mark Accepting States
-    Choose the states that satisfy the target language property.
+    Choose the states $F \subseteq Q$ that satisfy the target language property.
   </Step>
 </Steps>
+
+## Live DFA Simulator
+
+Enter any binary string over $\Sigma = \{0, 1\}$, then step through or auto-run the transition function $\delta$:
+
+<DFASimulator />

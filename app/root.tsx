@@ -9,6 +9,7 @@ import {
 } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
+import "katex/dist/katex.min.css";
 import { lazy } from "react";
 import SearchDialog from "@/components/search";
 

@@ -55,13 +55,61 @@ html > body[data-scroll-locked] {
   display: none;
 }
 
-/* Smooth scrolling for code blocks on touch devices */
+/* Smooth scrolling for code blocks & wide math matrices on mobile */
 @media (max-width: 768px) {
   pre,
   .prose pre {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
   }
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+/* Theme Mafs coordinate planes to follow light/dark & course accent tokens */
+[data-fd-mafs] .MafsView {
+  --mafs-bg: var(--color-fd-card);
+  --mafs-fg: var(--color-fd-foreground);
+  --mafs-origin-color: var(--color-fd-muted-foreground);
+  --mafs-line-color: color-mix(
+    in oklab,
+    var(--color-fd-border) 85%,
+    transparent
+  );
+  --grid-line-subdivision-color: color-mix(
+    in oklab,
+    var(--color-fd-border) 40%,
+    transparent
+  );
+  --mafs-blue: var(--color-fd-primary);
+  --mafs-violet: var(--color-fd-primary);
+}
+
+/* Theme React Flow canvases & controls cleanly inside Fumadocs cards */
+[data-fd-flow] .react-flow {
+  --xy-background-color-default: transparent;
+  --xy-edge-stroke-default: var(--color-fd-muted-foreground);
+  --xy-edge-stroke-selected-default: var(--color-fd-primary);
+  --xy-connectionline-stroke-default: var(--color-fd-primary);
+  --xy-attribution-background-color-default: transparent;
+}
+
+[data-fd-flow] .react-flow__controls-button {
+  background-color: var(--color-fd-card);
+  border-color: var(--color-fd-border);
+  color: var(--color-fd-foreground);
+}
+
+[data-fd-flow] .react-flow__controls-button:hover {
+  background-color: var(--color-fd-accent);
+}
+
+[data-fd-flow] .react-flow__controls-button svg {
+  fill: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
