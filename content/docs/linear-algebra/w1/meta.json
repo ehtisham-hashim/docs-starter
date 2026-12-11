@@ -1,9 +1,4 @@
 {
   "title": "Week 1",
-  "pages": [
-    "index",
-    "definition-of-matrix",
-    "types-of-matrices",
-    "algebra-of-matrices"
-  ]
+  "pages": ["definition-of-matrix", "types-of-matrices", "algebra-of-matrices"]
 }

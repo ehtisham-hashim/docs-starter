@@ -16,7 +16,7 @@ export default function NotFound() {
       <main className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
         <DocsBackground />
         <div className="relative z-10 flex max-w-md flex-col items-center">
-          <span className="mb-4 rounded-full border border-fd-border bg-fd-secondary/60 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-fd-primary">
+          <span className="mb-4 rounded-lg border border-fd-border bg-fd-secondary/60 px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-widest text-fd-primary">
             404
           </span>
           <h1 className="mb-2 text-3xl font-bold tracking-tight text-fd-foreground sm:text-4xl">
@@ -28,14 +28,14 @@ export default function NotFound() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-fd-border bg-fd-card px-4 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-fd-border bg-fd-card px-4 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               Home
             </Link>
             <Link
               to={defaultDocsRoute}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-fd-primary px-5 text-sm font-semibold text-fd-primary-foreground transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-fd-primary px-5 text-sm font-medium text-fd-primary-foreground shadow-xs transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
             >
               <BookOpen className="size-4" aria-hidden="true" />
               Open Docs
