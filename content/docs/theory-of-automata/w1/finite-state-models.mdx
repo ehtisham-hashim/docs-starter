@@ -1,0 +1,26 @@
+---
+title: Finite State Models
+description: Understanding Finite Automata (FA), states, transitions, and accepting states.
+---
+
+A **Deterministic Finite Automaton (DFA)** is defined as a 5-tuple `M = (Q, Σ, δ, q₀, F)`:
+
+| Symbol | Meaning |
+| --- | --- |
+| `Q` | Finite set of states |
+| `Σ` | Finite input alphabet |
+| `δ` | Transition function `Q × Σ → Q` |
+| `q₀` | Initial state (`q₀ ∈ Q`) |
+| `F` | Set of accepting states (`F ⊆ Q`) |
+
+```ts title="dfa-sim.ts"
+type State = 'q0' | 'q1';
+
+function acceptsEndsWithOne(input: string): boolean {
+  let state: State = 'q0';
+  for (const ch of input) {
+    state = ch === '1' ? 'q1' : 'q0';
+  }
+  return state === 'q1';
+}
+```

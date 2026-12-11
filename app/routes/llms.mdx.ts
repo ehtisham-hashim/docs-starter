@@ -1,6 +1,9 @@
-import type { Route } from './+types/llms.mdx';
-import { docsLlms } from '@/lib/source';
+import { docsLlms } from "@/lib/source";
+import type { Route } from "./+types/llms.mdx";
 
 export async function loader({ params }: Route.LoaderArgs) {
-  return (await docsLlms.serve(`/${params['*']}`)) ?? new Response(null, { status: 404 });
+  return (
+    (await docsLlms.serve(`/${params["*"]}`)) ??
+    new Response(null, { status: 404 })
+  );
 }

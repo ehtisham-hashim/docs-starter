@@ -1,5 +1,5 @@
-import type { Route } from './+types/docs';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { useFumadocsLoader } from "fumadocs-core/source/client";
+import { DocsLayout } from "fumadocs-ui/layouts/notebook";
 import {
   DocsBody,
   DocsDescription,
@@ -7,21 +7,27 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
-import { docs, source } from '@/lib/source';
-import { baseOptions } from '@/lib/layout.shared';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
-import { useMDXComponents } from '@/components/mdx';
-import { use } from 'react';
-import { getPageImageUrl, gitConfig } from '@/lib/shared';
+} from "fumadocs-ui/layouts/notebook/page";
+import { use } from "react";
+import { redirect } from "react-router";
+import { useMDXComponents } from "@/components/mdx";
+import { baseOptions, linkItems } from "@/lib/layout.shared";
+import { defaultDocsRoute, getPageImageUrl, gitConfig } from "@/lib/shared";
+import { docs, source } from "@/lib/source";
+import type { Route } from "./+types/docs";
 
 export async function loader({ params }: Route.LoaderArgs) {
-  const slugs = params['*'].split('/').filter((v) => v.length > 0);
+  const slugs = params["*"].split("/").filter((v) => v.length > 0);
+  if (slugs.length === 0) {
+    throw redirect(defaultDocsRoute);
+  }
+
   const page = source.getPage(slugs);
-  if (!page) throw new Response('Not found', { status: 404 });
+  if (!page) throw new Response("Not found", { status: 404 });
 
   return {
     path: page.path,
+    section: slugs[0] ?? "root",
     title: page.data.title,
     description: page.data.description,
     markdownUrl: `/llms.mdx${page.url}.md`,
@@ -49,21 +55,38 @@ function Content({
   // content is loaded lazily, call `page.preload()` in your loader to avoid suspending
   const { toc } = use(page.load());
   const Mdx = page.body;
+  const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(path)}`;
 
   return (
-    <DocsPage toc={toc}>
+    <DocsPage
+      toc={toc}
+      tableOfContent={{
+        style: "clerk",
+      }}
+    >
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta property="og:image" content={imagePath} />
-      <DocsTitle>{title}</DocsTitle>
-      <DocsDescription>{description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(path)}`}
-        />
+
+      <div className="relative flex flex-col items-start gap-2 @sm:flex-row @sm:items-center">
+        <DocsTitle className="break-words text-[1.75em] font-semibold">
+          {title}
+        </DocsTitle>
+        <div className="ml-auto hidden shrink-0 flex-row items-center justify-end gap-2 @sm:flex">
+          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
+        </div>
       </div>
+
+      <DocsDescription className="mb-2 text-lg text-fd-muted-foreground">
+        {description}
+      </DocsDescription>
+
+      <div className="flex items-center gap-2 pb-4 @sm:hidden">
+        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
+      </div>
+
       <DocsBody>
         <Mdx components={useMDXComponents()} />
       </DocsBody>
@@ -72,11 +95,26 @@ function Content({
 }
 
 export default function Page({ loaderData }: Route.ComponentProps) {
-  const { pageTree, ...page } = useFumadocsLoader(loaderData);
+  const { pageTree, section, ...page } = useFumadocsLoader(loaderData);
+  const { nav, ...base } = baseOptions();
 
   return (
-    <DocsLayout {...baseOptions()} tree={pageTree}>
-      <Content {...page} />
-    </DocsLayout>
+    <div data-section={section} className="contents">
+      <DocsLayout
+        {...base}
+        links={linkItems.filter((item) => item.type === "icon")}
+        nav={{
+          ...nav,
+          mode: "top",
+        }}
+        sidebar={{
+          collapsible: true,
+        }}
+        tabMode="navbar"
+        tree={pageTree}
+      >
+        <Content {...page} />
+      </DocsLayout>
+    </div>
   );
 }

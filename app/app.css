@@ -1,12 +1,117 @@
-@import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import "tailwindcss";
+/*
+ * Built-in Fumadocs themes you can swap in:
+ * solar.css | ocean.css | catppuccin.css | emerald.css | purple.css | ruby.css | dusk.css | aspen.css | neutral.css | vitepress.css
+ */
+@import "fumadocs-ui/css/solar.css";
+@import "fumadocs-ui/css/preset.css";
+
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --fd-layout-width: 1436px;
+
+  /* Per-course / per-section accent colors (light mode) */
+  --section-starter-guide-color: hsl(220deg 91% 54%);
+  --section-theory-of-automata-color: hsl(10deg 80% 55%);
+  --section-linear-algebra-color: hsl(270deg 80% 60%);
+}
+
+.dark {
+  /* Per-course / per-section accent colors (dark mode) */
+  --section-starter-guide-color: hsl(217deg 92% 76%);
+  --section-theory-of-automata-color: hsl(10deg 90% 65%);
+  --section-linear-algebra-color: hsl(270deg 90% 75%);
+}
+
+/* Apply active section color to primary UI tokens (tabs, TOC, active links, WeekOverview) */
+[data-section="starter-guide"] {
+  --color-fd-primary: var(--section-starter-guide-color);
+}
+
+[data-section="theory-of-automata"] {
+  --color-fd-primary: var(--section-theory-of-automata-color);
+}
+
+[data-section="linear-algebra"] {
+  --color-fd-primary: var(--section-linear-algebra-color);
+}
+
+/* Per-course hover colors on navbar tabs */
+#nd-notebook-layout header a[href*="/docs/starter-guide"]:hover {
+  color: var(--section-starter-guide-color);
+}
+
+#nd-notebook-layout header a[href*="/docs/theory-of-automata"]:hover {
+  color: var(--section-theory-of-automata-color);
+}
+
+#nd-notebook-layout header a[href*="/docs/linear-algebra"]:hover {
+  color: var(--section-linear-algebra-color);
+}
 
 html {
   scrollbar-gutter: stable;
 }
 
+body {
+  overscroll-behavior-y: none;
+  background-color: var(--color-fd-background);
+}
+
+::selection {
+  background-color: color-mix(
+    in oklab,
+    var(--color-fd-primary) 24%,
+    transparent
+  );
+  color: var(--color-fd-foreground);
+}
+
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Theme-aware visibility helpers for diagrams & dual-theme images */
+.dark [data-hide-on-theme="dark"],
+.light [data-hide-on-theme="light"] {
+  display: none;
+}
+
+#nd-sidebar {
+  background-color: var(--color-fd-background);
+}
+
+#nd-page {
+  container-type: inline-size;
+}
+
+[data-header-tabs],
+[data-header-body] {
+  border-style: none;
+}
+
+/* Smooth scrolling for code blocks on touch devices */
+@media (max-width: 768px) {
+  pre,
+  .prose pre {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

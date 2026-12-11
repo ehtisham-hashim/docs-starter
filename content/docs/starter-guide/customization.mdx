@@ -1,0 +1,41 @@
+---
+title: Customization
+description: Per-course accent colors, Fumadocs CSS themes, RSS, and OG images.
+icon: Palette
+---
+
+## Per-Course Accent Colors
+
+Each course folder automatically sets `data-section="<folder-slug>"` on the docs layout wrapper in `app/routes/docs.tsx`. Define your course color tokens in `app/app.css`:
+
+```css title="app/app.css"
+:root {
+  --section-my-course-color: hsl(190deg 90% 40%);
+}
+
+.dark {
+  --section-my-course-color: hsl(190deg 100% 60%);
+}
+
+[data-section='my-course'] {
+  --color-fd-primary: var(--section-my-course-color);
+}
+
+#nd-notebook-layout header a[href*='/docs/my-course']:hover {
+  color: var(--section-my-course-color);
+}
+```
+
+## Theme Presets
+
+`app/app.css` ships with `fumadocs-ui/css/solar.css`. Swap it for any built-in Fumadocs preset:
+
+- `solar.css` (default floating article card)
+- `ocean.css`, `catppuccin.css`, `emerald.css`, `purple.css`, `ruby.css`, `dusk.css`, `aspen.css`, `neutral.css`, `vitepress.css`
+
+## Built-in Endpoints
+
+- **Search**: `/api/search` (static Orama index)
+- **RSS Feed**: `/rss.xml`
+- **OG Images**: `/og/docs/.../image.webp`
+- **LLM Exports**: `/llms.txt`, `/llms-full.txt`, and `/llms.mdx/...`

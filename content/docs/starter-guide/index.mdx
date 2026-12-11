@@ -1,0 +1,69 @@
+---
+title: Getting Started
+description: How this Fumadocs + React Router starter is structured for course notes and docs.
+icon: Rocket
+---
+
+This template brings the **bs-notes** experience—horizontal course tabs on desktop, clean tab switcher inside the mobile drawer, per-course accent colors, `WeekOverview` module grids, and the `solar` theme—to **React Router v7**.
+
+<Steps>
+  <Step>
+    ### Configure Branding & Home Cards
+
+    Update `appName`, `defaultDocsRoute`, `gitConfig`, and `siteConfig` inside `app/lib/shared.ts`.
+  </Step>
+
+  <Step>
+    ### Add Courses as Root Folders
+
+    Every top-level folder under `content/docs/` with `"root": true` in its `meta.json` automatically becomes a tab on the top navbar (desktop) and in the sidebar switcher dropdown (mobile).
+
+    ```json title="content/docs/my-course/meta.json"
+    {
+      "title": "My Course",
+      "description": "Short course summary",
+      "icon": "BookOpen",
+      "root": true,
+      "pages": ["w1", "w2"]
+    }
+    ```
+  </Step>
+
+  <Step>
+    ### Keep Root `content/docs/` Tab-Only
+
+    Notice `content/docs/meta.json` lists only `"root": true` course folders (no loose `content/docs/index.mdx`). Visiting `/docs` redirects to `defaultDocsRoute`, so navbar tabs are always visible!
+  </Step>
+</Steps>
+
+## Folder Structure
+
+<Files>
+  <Folder name="app" defaultOpen>
+    <Folder name="components">
+      <File name="docs-background.tsx" />
+      <File name="mdx.tsx" />
+      <File name="search.tsx" />
+      <File name="week-overview.tsx" />
+    </Folder>
+    <Folder name="lib" defaultOpen>
+      <File name="layout.shared.tsx" />
+      <File name="shared.ts" />
+      <File name="source.ts" />
+    </Folder>
+    <Folder name="routes">
+      <File name="docs.tsx" />
+      <File name="home.tsx" />
+      <File name="not-found.tsx" />
+      <File name="rss.xml.ts" />
+    </Folder>
+    <File name="app.css" />
+    <File name="root.tsx" />
+  </Folder>
+  <Folder name="content/docs" defaultOpen>
+    <File name="meta.json" />
+    <Folder name="theory-of-automata" />
+    <Folder name="linear-algebra" />
+    <Folder name="starter-guide" />
+  </Folder>
+</Files>

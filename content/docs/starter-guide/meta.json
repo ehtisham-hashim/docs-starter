@@ -1,0 +1,7 @@
+{
+  "title": "Starter Guide",
+  "description": "Setup, theming, and conventions for forkers",
+  "icon": "Compass",
+  "root": true,
+  "pages": ["index", "customization", "components"]
+}

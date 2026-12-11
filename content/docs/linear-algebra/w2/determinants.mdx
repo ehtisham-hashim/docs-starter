@@ -1,0 +1,16 @@
+---
+title: Determinants
+description: Definition, properties, and invertibility criterion det(A) != 0.
+---
+
+The **determinant** is a scalar value associated with every square matrix `A`.
+
+<Callout type="warn" title="Invertibility Rule">
+  A square matrix `A` is invertible if and only if `det(A) ≠ 0`.
+</Callout>
+
+```ts title="det2x2.ts"
+function determinant2x2(a: number, b: number, c: number, d: number): number {
+  return a * d - b * c;
+}
+```

@@ -1,5 +1,5 @@
-import { docsLlms } from '@/lib/source';
+import { docsLlms } from "@/lib/source";
 
 export async function loader() {
-  return (await docsLlms.serve('/llms-full.txt'))!;
+  return (await docsLlms.serve("/llms-full.txt"))!;
 }

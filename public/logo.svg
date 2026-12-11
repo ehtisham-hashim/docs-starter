@@ -1,0 +1,24 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Docs Starter Logo</title>
+  <rect width="512" height="512" rx="128" fill="url(#logo-bg)" />
+  <rect x="4" y="4" width="504" height="504" rx="124" stroke="white" stroke-opacity="0.12" stroke-width="8" />
+  <path
+    d="M276 112v88a24 24 0 0 0 24 24h88m6 4.4V372a48 48 0 0 1-48 48H184a48 48 0 0 1-48-48V160a48 48 0 0 1 48-48h88.4a24 24 0 0 1 17 7l97.6 97.6a24 24 0 0 1 7 17Z"
+    stroke="#F1F5F9"
+    stroke-width="28"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M196 276h120M196 336h84"
+    stroke="#94A3B8"
+    stroke-width="24"
+    stroke-linecap="round"
+  />
+  <defs>
+    <radialGradient id="logo-bg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 48) rotate(90) scale(464)">
+      <stop stop-color="#334155" />
+      <stop offset="1" stop-color="#090D16" />
+    </radialGradient>
+  </defs>
+</svg>

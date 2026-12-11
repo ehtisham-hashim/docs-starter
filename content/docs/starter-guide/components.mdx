@@ -1,0 +1,99 @@
+---
+title: MDX Components
+description: Pre-registered Fumadocs UI and starter components ready to use in every MDX file.
+icon: Layers
+---
+
+All components below are already registered in `app/components/mdx.tsx`—no extra imports needed in your `.mdx` pages.
+
+## Callouts
+
+<Callout type="info" title="Info Callout">
+  Use callouts to highlight key definitions, formulas, or prerequisites.
+</Callout>
+
+<Callout type="warn" title="Exam Tip">
+  Available types: `info`, `warn`, `error`, `success`, `warning`, and `idea`.
+</Callout>
+
+## Tabs
+
+<Tabs items={['pnpm', 'npm', 'bun']}>
+  <Tab value="pnpm">
+    ```bash
+    pnpm dev
+    ```
+  </Tab>
+  <Tab value="npm">
+    ```bash
+    npm run dev
+    ```
+  </Tab>
+  <Tab value="bun">
+    ```bash
+    bun run dev
+    ```
+  </Tab>
+</Tabs>
+
+## Accordions
+
+<Accordions>
+  <Accordion title="How do I add Lucide icons to sidebar items?">
+    Set `"icon": "BookOpen"` in `meta.json` or `icon: BookOpen` in MDX frontmatter. `lucideIconsPlugin()` in `app/lib/source.ts` resolves them automatically.
+  </Accordion>
+  <Accordion title="How do courses appear on the navbar vs mobile?">
+    Folders with `"root": true` in `meta.json` render as horizontal navbar tabs on desktop (`tabMode="navbar"`) and automatically collapse into the dropdown switcher inside the mobile sidebar drawer.
+  </Accordion>
+</Accordions>
+
+## Type Table
+
+<TypeTable
+  type={{
+    title: {
+      description: 'Heading displayed at the top of the WeekOverview panel.',
+      type: 'string',
+      required: true,
+    },
+    description: {
+      description: 'Short summary explaining the week or section.',
+      type: 'string',
+      required: true,
+    },
+    modules: {
+      description: 'Array of `{ title, description, link }` module cards.',
+      type: 'WeekModule[]',
+      required: true,
+    },
+    ctaLabel: {
+      description: 'Footer action label on each module card.',
+      type: 'string',
+      default: "'Start Learning'",
+    },
+  }}
+/>
+
+## WeekOverview Preview
+
+<WeekOverview
+  title="Module Grid Preview"
+  description="Drop <WeekOverview /> into any week or chapter index page to render a clean module selector."
+  modules={[
+    {
+      title: 'Theory of Automata',
+      description: 'Course 1 example with coral accent and multi-week sidebar.',
+      link: '/docs/theory-of-automata/w1',
+    },
+    {
+      title: 'Linear Algebra',
+      description: 'Course 2 example with purple accent and matrix modules.',
+      link: '/docs/linear-algebra/w1',
+    },
+    {
+      title: 'Customization Guide',
+      description: 'Add new course colors, theme presets, and navbar tabs.',
+      link: '/docs/starter-guide/customization',
+    },
+  ]}
+/>
