@@ -1,5 +1,5 @@
 import { useFumadocsLoader } from "fumadocs-core/source/client";
-import { DocsLayout } from "fumadocs-ui/layouts/notebook";
+import { DocsLayout } from "fumadocs-ui/layouts/spacious";
 import {
   DocsBody,
   DocsDescription,
@@ -7,12 +7,17 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from "fumadocs-ui/layouts/notebook/page";
+} from "fumadocs-ui/layouts/spacious/page";
 import { use } from "react";
 import { redirect } from "react-router";
 import { useMDXComponents } from "@/components/mdx";
 import { baseOptions, linkItems } from "@/lib/layout.shared";
-import { defaultDocsRoute, getPageImageUrl, gitConfig } from "@/lib/shared";
+import {
+  defaultDocsRoute,
+  getPageImageUrl,
+  getSectionThemeStyle,
+  gitConfig,
+} from "@/lib/shared";
 import { docs, source } from "@/lib/source";
 import type { Route } from "./+types/docs";
 
@@ -58,31 +63,15 @@ function Content({
   const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(path)}`;
 
   return (
-    <DocsPage
-      toc={toc}
-      tableOfContent={{
-        style: "clerk",
-      }}
-    >
+    <DocsPage toc={toc}>
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta property="og:image" content={imagePath} />
 
-      <div className="relative flex flex-col items-start gap-2 @sm:flex-row @sm:items-center">
-        <DocsTitle className="break-words text-[1.75em] font-semibold">
-          {title}
-        </DocsTitle>
-        <div className="ml-auto hidden shrink-0 flex-row items-center justify-end gap-2 @sm:flex">
-          <MarkdownCopyButton markdownUrl={markdownUrl} />
-          <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
-        </div>
-      </div>
+      <DocsTitle>{title}</DocsTitle>
+      <DocsDescription className="mb-0">{description}</DocsDescription>
 
-      <DocsDescription className="mb-2 text-lg text-fd-muted-foreground">
-        {description}
-      </DocsDescription>
-
-      <div className="flex items-center gap-2 pb-4 @sm:hidden">
+      <div className="flex flex-row flex-wrap items-center gap-2 border-b pt-1 pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
       </div>
@@ -96,21 +85,18 @@ function Content({
 
 export default function Page({ loaderData }: Route.ComponentProps) {
   const { pageTree, section, ...page } = useFumadocsLoader(loaderData);
-  const { nav, ...base } = baseOptions();
+  const sectionStyle = getSectionThemeStyle(section);
 
   return (
-    <div data-section={section} className="contents">
+    <div
+      className="contents"
+      data-section={section}
+      data-section-themed={sectionStyle ? "" : undefined}
+      style={sectionStyle}
+    >
       <DocsLayout
-        {...base}
+        {...baseOptions()}
         links={linkItems.filter((item) => item.type === "icon")}
-        nav={{
-          ...nav,
-          mode: "top",
-        }}
-        sidebar={{
-          collapsible: true,
-        }}
-        tabMode="navbar"
         tree={pageTree}
       >
         <Content {...page} />

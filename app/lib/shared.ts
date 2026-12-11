@@ -19,6 +19,12 @@ export const gitConfig = {
   branch: "main",
 };
 
+export {
+  getSectionThemeStyle,
+  SECTION_COLOR_SCHEMES,
+  type SectionColorScheme,
+} from "./themes";
+
 export interface HomeSection {
   title: string;
   description: string;
@@ -27,7 +33,7 @@ export interface HomeSection {
   icon: "compass" | "book" | "code" | "variable" | "layers" | "sparkles";
   /** Optional tag displayed in the top-right of the card */
   tag?: string;
-  /** Optional folder slug to match `[data-section]` accent colors in `app/app.css` */
+  /** Optional folder slug matching a key in `SECTION_COLOR_SCHEMES` (`app/lib/themes.ts`) */
   section?: string;
 }
 

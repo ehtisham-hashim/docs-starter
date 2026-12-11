@@ -4,8 +4,8 @@ A pre-configured **Fumadocs UI + React Router v7** starter designed for building
 
 ## What's Included
 
-- **Navbar Course Tabs + Mobile Drawer Switcher**: Root folders (`"root": true`) render as horizontal tabs on desktop and a clean dropdown switcher in the mobile drawer (`app/routes/docs.tsx`).
-- **Solar Theme & Per-Course Accents**: Floating article surface (`solar.css`), 3-way theme toggle (`light | dark | system`), and per-course primary colors via `data-section` in `app/app.css`.
+- **Spacious Layout + Block TOC**: Built-in sidebar subject dropdown on desktop and mobile, integrated search trigger, floating content panel, and animated block-style **On this page** TOC (`app/routes/docs.tsx`).
+- **Centralized Subject Color Schemes**: Define light/dark accent colors per subject in `SECTION_COLOR_SCHEMES` (`app/lib/themes.ts`) without editing CSS.
 - **2 Ready-to-Copy Sample Courses + Starter Guide**: `Theory of Automata`, `Linear Algebra`, and `Starter Guide` under `content/docs/`.
 - **Centralized Landing Config**: Edit `app/lib/shared.ts` (`appName`, `defaultDocsRoute`, `gitConfig`, `siteConfig`) to update branding, hero copy, and home cards.
 - **Pre-registered MDX Components**: `Callout`, `Tabs`, `Steps`, `Accordions`, `Files`, `TypeTable`, `DocsCategory`, and `WeekOverview` (`app/components/mdx.tsx`).

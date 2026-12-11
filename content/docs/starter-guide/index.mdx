@@ -4,7 +4,7 @@ description: How this Fumadocs + React Router starter is structured for course n
 icon: Rocket
 ---
 
-This template brings the **bs-notes** experience—horizontal course tabs on desktop, clean tab switcher inside the mobile drawer, per-course accent colors, `WeekOverview` module grids, and the `solar` theme—to **React Router v7**.
+This template pairs Fumadocs' **Spacious Layout** (sidebar subject dropdown, integrated search, and block-style **On this page** TOC) with **per-subject color schemes** and **WeekOverview** module grids on **React Router v7**.
 
 <Steps>
   <Step>
@@ -16,7 +16,7 @@ This template brings the **bs-notes** experience—horizontal course tabs on des
   <Step>
     ### Add Courses as Root Folders
 
-    Every top-level folder under `content/docs/` with `"root": true` in its `meta.json` automatically becomes a tab on the top navbar (desktop) and in the sidebar switcher dropdown (mobile).
+    Every top-level folder under `content/docs/` with `"root": true` in its `meta.json` automatically appears in the **built-in sidebar dropdown** on both desktop and mobile.
 
     ```json title="content/docs/my-course/meta.json"
     {
@@ -30,9 +30,19 @@ This template brings the **bs-notes** experience—horizontal course tabs on des
   </Step>
 
   <Step>
-    ### Keep Root `content/docs/` Tab-Only
+    ### Add the Course Color Scheme Constant
 
-    Notice `content/docs/meta.json` lists only `"root": true` course folders (no loose `content/docs/index.mdx`). Visiting `/docs` redirects to `defaultDocsRoute`, so navbar tabs are always visible!
+    Open `app/lib/themes.ts` and add a matching key to `SECTION_COLOR_SCHEMES`. No extra CSS rules are needed.
+
+    ```ts title="app/lib/themes.ts"
+    export const SECTION_COLOR_SCHEMES: Record<string, SectionColorScheme> = {
+      'my-course': {
+        label: 'Cyan',
+        light: 'hsl(190deg 90% 40%)',
+        dark: 'hsl(190deg 100% 60%)',
+      },
+    };
+    ```
   </Step>
 </Steps>
 
@@ -50,6 +60,7 @@ This template brings the **bs-notes** experience—horizontal course tabs on des
       <File name="layout.shared.tsx" />
       <File name="shared.ts" />
       <File name="source.ts" />
+      <File name="themes.ts" />
     </Folder>
     <Folder name="routes">
       <File name="docs.tsx" />

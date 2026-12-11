@@ -15,6 +15,7 @@ import { baseOptions, linkItems } from "@/lib/layout.shared";
 import {
   appName,
   defaultDocsRoute,
+  getSectionThemeStyle,
   gitConfig,
   type HomeSection,
   siteConfig,
@@ -92,42 +93,47 @@ export default function Home() {
             aria-label="Documentation sections"
             className="mt-16 grid w-full grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-3"
           >
-            {siteConfig.sections.map((section) => (
-              <Link
-                key={section.title}
-                to={section.href}
-                data-section={section.section}
-                className="group block rounded-2xl border border-fd-border bg-fd-card/90 p-6 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-fd-primary/50 hover:bg-fd-card hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background"
-              >
-                <article className="flex h-full flex-col justify-between gap-4">
-                  <div>
-                    <div className="mb-4 flex items-center justify-between gap-2">
-                      <span className="inline-flex size-10 items-center justify-center rounded-xl border border-fd-border bg-fd-background text-fd-primary shadow-xs transition-colors group-hover:border-fd-primary/40 group-hover:bg-fd-primary/10">
-                        {sectionIconMap[section.icon]}
-                      </span>
-                      {section.tag && (
-                        <span className="rounded-full border border-fd-border bg-fd-secondary/60 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-fd-muted-foreground">
-                          {section.tag}
+            {siteConfig.sections.map((section) => {
+              const sectionStyle = getSectionThemeStyle(section.section);
+              return (
+                <Link
+                  key={section.title}
+                  to={section.href}
+                  data-section={section.section}
+                  data-section-themed={sectionStyle ? "" : undefined}
+                  style={sectionStyle}
+                  className="group block rounded-2xl border border-fd-border bg-fd-card/90 p-6 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-fd-primary/50 hover:bg-fd-card hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background"
+                >
+                  <article className="flex h-full flex-col justify-between gap-4">
+                    <div>
+                      <div className="mb-4 flex items-center justify-between gap-2">
+                        <span className="inline-flex size-10 items-center justify-center rounded-xl border border-fd-border bg-fd-background text-fd-primary shadow-xs transition-colors group-hover:border-fd-primary/40 group-hover:bg-fd-primary/10">
+                          {sectionIconMap[section.icon]}
                         </span>
-                      )}
+                        {section.tag && (
+                          <span className="rounded-full border border-fd-border bg-fd-secondary/60 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-fd-muted-foreground">
+                            {section.tag}
+                          </span>
+                        )}
+                      </div>
+                      <h2 className="mb-1.5 text-lg font-semibold tracking-tight text-fd-foreground transition-colors group-hover:text-fd-primary">
+                        {section.title}
+                      </h2>
+                      <p className="text-sm leading-relaxed text-fd-muted-foreground">
+                        {section.description}
+                      </p>
                     </div>
-                    <h2 className="mb-1.5 text-lg font-semibold tracking-tight text-fd-foreground transition-colors group-hover:text-fd-primary">
-                      {section.title}
-                    </h2>
-                    <p className="text-sm leading-relaxed text-fd-muted-foreground">
-                      {section.description}
+                    <p className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-fd-primary/85 group-hover:text-fd-primary">
+                      Open Section
+                      <ArrowRight
+                        className="ml-1.5 size-3.5 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </p>
-                  </div>
-                  <p className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-fd-primary/85 group-hover:text-fd-primary">
-                    Open Section
-                    <ArrowRight
-                      className="ml-1.5 size-3.5 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </p>
-                </article>
-              </Link>
-            ))}
+                  </article>
+                </Link>
+              );
+            })}
           </section>
         </div>
       </main>

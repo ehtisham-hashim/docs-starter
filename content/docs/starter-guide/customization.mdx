@@ -1,37 +1,49 @@
 ---
 title: Customization
-description: Per-course accent colors, Fumadocs CSS themes, RSS, and OG images.
+description: Per-subject color scheme constants, Fumadocs CSS presets, and built-in endpoints.
 icon: Palette
 ---
 
-## Per-Course Accent Colors
+## Subject Color Scheme Constant
 
-Each course folder automatically sets `data-section="<folder-slug>"` on the docs layout wrapper in `app/routes/docs.tsx`. Define your course color tokens in `app/app.css`:
+All per-course accent colors live in a single constant, `SECTION_COLOR_SCHEMES`, inside `app/lib/themes.ts` (also re-exported from `app/lib/shared.ts`):
 
-```css title="app/app.css"
-:root {
-  --section-my-course-color: hsl(190deg 90% 40%);
-}
-
-.dark {
-  --section-my-course-color: hsl(190deg 100% 60%);
-}
-
-[data-section='my-course'] {
-  --color-fd-primary: var(--section-my-course-color);
-}
-
-#nd-notebook-layout header a[href*='/docs/my-course']:hover {
-  color: var(--section-my-course-color);
-}
+```ts title="app/lib/themes.ts"
+export const SECTION_COLOR_SCHEMES: Record<string, SectionColorScheme> = {
+  'theory-of-automata': {
+    label: 'Coral',
+    light: 'hsl(10deg 80% 55%)',
+    dark: 'hsl(10deg 90% 65%)',
+  },
+  'linear-algebra': {
+    label: 'Violet',
+    light: 'hsl(270deg 80% 60%)',
+    dark: 'hsl(270deg 90% 75%)',
+  },
+  'starter-guide': {
+    label: 'Amber',
+    light: 'hsl(42deg 90% 42%)',
+    dark: 'hsl(45deg 90% 64%)',
+  },
+};
 ```
 
-## Theme Presets
+### How It Works
 
-`app/app.css` ships with `fumadocs-ui/css/solar.css`. Swap it for any built-in Fumadocs preset:
+1. `app/routes/docs.tsx` reads `slugs[0]` (the active course folder) and passes `getSectionThemeStyle(section)` onto the layout wrapper (`data-section-themed`).
+2. `app/routes/home.tsx` applies `getSectionThemeStyle(section.section)` to each landing page card.
+3. `app/app.css` binds `--color-fd-primary` to `--fd-section-light` (light mode) and `--fd-section-dark` (dark mode), so the active sidebar item, block-style TOC indicator, `WeekOverview` cards, and links automatically match the course.
 
-- `solar.css` (default floating article card)
-- `ocean.css`, `catppuccin.css`, `emerald.css`, `purple.css`, `ruby.css`, `dusk.css`, `aspen.css`, `neutral.css`, `vitepress.css`
+<Callout type="info" title="Adding a New Subject Color">
+  Add a new entry to `SECTION_COLOR_SCHEMES` whose key matches the folder name in `content/docs/<folder>`. You do **not** need to edit `app/app.css`.
+</Callout>
+
+## Theme Presets & Layout
+
+`app/app.css` imports `fumadocs-ui/css/generated/spacious.css` and `fumadocs-ui/css/neutral.css` alongside `fumadocs-ui/layouts/spacious` (with `block` TOC style by default). You can swap `neutral.css` for any built-in Fumadocs preset:
+
+- `neutral.css`, `black.css`, `solar.css`
+- `ocean.css`, `catppuccin.css`, `emerald.css`, `purple.css`, `ruby.css`, `dusk.css`, `aspen.css`, `vitepress.css`
 
 ## Built-in Endpoints
 
